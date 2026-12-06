@@ -639,3 +639,25 @@ in USB drive mode; that is a desk check.
 `docs/identity.md` governs the copy and the look, and it is worth reading before
 changing either. The short version: black and white on purpose, screenshots are
 the artwork, say the thing rather than the category, and never fake the panel.
+
+## Word of mouth
+
+The quotes in the `#said` section are real and unsolicited, copied as their
+authors wrote them. The rule for who gets named: a handle appears only where the
+person said it in public (a GitHub issue, a YouTube comment) and links to the
+original. Anything that arrived privately -- the report box, email, Seeed's
+members-only Sticky group on Facebook -- is attributed by device and channel
+("An X4 Pro owner, through the report box") and never by name, unless that
+person has said yes to being named.
+
+The full collection they were picked from, with every source, is
+`feedback/README.md` at the workspace root. It is outside the repository on
+purpose: it quotes private messages whole.
+
+The three photos in `assets/said/` are posters' own pictures from that Seeed
+group, used with the group owners' agreement and shown beside what the same
+person wrote, attributed the same way. Each is cropped to 3:4, resized to
+720x960 and stripped of metadata. Convert the colour profile to sRGB BEFORE
+stripping it: two of the originals are Display P3, and a P3 file with its
+profile removed renders washed out. On a phone the photo row and the quote
+row are the shelf's swipe track; nothing in the section moves by itself.
