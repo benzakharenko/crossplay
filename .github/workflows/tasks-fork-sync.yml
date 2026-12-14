@@ -74,6 +74,9 @@ jobs:
           git config user.name  "tasks-fork-bot"
           git config user.email "tasks-fork-bot@users.noreply.github.com"
           git remote add upstream "$UPSTREAM"
+          # .gitignore: both sides only append lines, so keep both sides'
+          # lines instead of stopping the run on a conflict there.
+          echo '.gitignore merge=union' >> .git/info/attributes
           git fetch --no-tags upstream "$UPSTREAM_BRANCH"
           before="$(git rev-parse HEAD)"
           if git merge --no-edit "upstream/$UPSTREAM_BRANCH"; then
