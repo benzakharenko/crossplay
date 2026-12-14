@@ -313,6 +313,13 @@
     </article>
 
     <article class="card">
+      <div class="shot-wrap"><img class="shot" src="assets/shots/traintracks.png" width="480" height="800" loading="lazy" decoding="async" alt="A Medium Train Tracks board part way through: an eight-by-eight grid with a count above each column and beside each row, the counts already met drawn boxed. Two stations, drawn as subway-map dots, sit on openings in the frame, one at the top and one at the bottom. A line of track with sleepers runs up from the bottom station, curves out to the left edge through the one given square, which sits on a dithered grey ground, crosses the board and turns down toward the right, stopping short with its end pointing down. The empty squares of two columns whose counts are already met are crossed out with a bold X, and below the board are CHECK, HINT, MENU, UNDO and REDO."></div>
+      <span class="tag">Game</span>
+      <h3>Train Tracks</h3>
+      <p>Connect the two stations with a single continuous set of train tracks. Each number at the edge counts the track in its row or column, and between them they leave exactly one way through.</p>
+    </article>
+
+    <article class="card">
       <div class="shot-wrap"><img class="shot" src="assets/shots/toybattle.png" width="480" height="800" loading="lazy" decoding="async" alt="A Toy Battle board at the start of a game: fifteen bases drawn as grey rounded squares joined by black paths, an H.Q. marked H at the bottom and E at the top, four bases wearing a small badge to mark a special rule. Small black dots between the paths are the medals each enclosed region pays. Below the board a rack holds the three troops you were dealt, and a DRAW 2 button sits beside both players' counts."></div>
       <span class="tag">Game &middot; plays nearby</span>
       <h3>Toy Battle</h3>
@@ -432,6 +439,18 @@
       <span class="tag">App &middot; your reading</span>
       <h3>Reading Stats</h3>
       <p>Minutes read each day for the last two weeks, this week&rsquo;s total and your streak, counted by the reader itself as you turn pages. Under them, every book you finished this year and the day you finished it. Nothing to set up, and nothing leaves the card.</p>
+    </article>
+    <article class="card">
+      <div class="shot-wrap"><img class="shot" src="assets/shots/pomodoro.png" width="480" height="800" loading="lazy" decoding="async" alt="The Pomodoro timer counting down on the device: a black POMODORO banner, a ring of twelve segments with seven still solid black and five emptied to outlines, FOCUS above 00:15 in very large type inside it, and a wide black PAUSE bar at the bottom."></div>
+      <span class="tag">App &middot; focus</span>
+      <h3>Pomodoro</h3>
+      <p>A focus timer. Pick 15, 25 or 60 minutes, or type your own, and it counts down inside a ring of twelve segments that starts full and empties as the time passes, redrawing every few seconds to spare the screen. When time is up it rings the buzzer, on devices that have one. The screen stays awake while it runs.</p>
+    </article>
+    <article class="card">
+      <div class="shot-wrap"><img class="shot" src="assets/shots/sign.png" width="480" height="800" loading="lazy" decoding="async" alt="The Sign app's menu on the device: a black SIGN banner with a PORTRAIT chip at the right, six tiles with BUSY filled black and MEETING, ON CALL, OPEN TO TALK, AWAY and BACK AT outlined, a wide CUSTOM SIGN button, then under RECENT three of your own signs, ON HOLIDAY UNTIL JUNE, LUNCH and FOCUS TIME UNTIL 3 PM, and at the bottom a note that reads PRESS POWER TO SLEEP. THE SIGN STAYS ON THE SCREEN."></div>
+      <span class="tag">App &middot; for your desk or door</span>
+      <h3>Sign</h3>
+      <p>A sign for your desk or your door. Pick BUSY, MEETING, ON CALL, OPEN TO TALK or AWAY, set a BACK AT time, or type your own words, and it fills the screen in type you can read from across a room, upright or turned to landscape, stamped with when you put it up. E-ink keeps the picture with the device asleep when the sleep screen is set to Quick Resume, so it costs nothing to leave up.</p>
     </article>
 
   </div>
@@ -674,8 +693,10 @@
           <label><input type="radio" name="install-device" value="x4pro" checked> Xteink X4 Pro</label>
           <label><input type="radio" name="install-device" value="sticky"> Seeed reTerminal Sticky</label>
           <label><input type="radio" name="install-device" value="papermono"> M5Stack PaperMono / Lite</label>
+          <label><input type="radio" name="install-device" value="eego_a4"> EEGO Reader A4 / A4 Lite (experimental)</label>
         </fieldset>
         <p class="installer-fine">PaperMono / Lite: hold the power button for about two seconds until the red LED flashes, then release it to enter download mode.</p>
+        <p class="installer-fine">EEGO A4: experimental. Nobody working on CrossPlay has one yet, so it has not been installed on a real unit. Installing replaces the reader's own firmware; <a href="https://github.com/ma-r-s/crossplay/blob/xteink/docs/eego.md">back it up first</a>.</p>
         <button class="btn primary" type="button" id="installButton">Install on Xteink X4 Pro</button>
         <div class="installer-bar" id="installBar" hidden><span id="installBarFill"></span></div>
         <p class="installer-status" id="installStatus" role="status" aria-live="polite"></p>
@@ -691,7 +712,7 @@
       <details class="by-hand">
         <summary>What it changes</summary>
         <ul class="steps">
-          <li>Only the <strong>Xteink X4 Pro</strong>, the <strong>Seeed reTerminal Sticky</strong> and the <strong>M5Stack PaperMono / Lite</strong>. The <strong>BOOX Picco</strong> installs by hand only, below. For any other device, <a href="https://crosspointreader.com/">CrossPoint</a> upstream is the right answer.</li>
+          <li>Only the <strong>Xteink X4 Pro</strong>, the <strong>Seeed reTerminal Sticky</strong>, the <strong>M5Stack PaperMono / Lite</strong> and, experimentally, the <strong>EEGO Reader A4 / A4 Lite</strong>. The <strong>BOOX Picco</strong> installs by hand only, below. For any other device, <a href="https://crosspointreader.com/">CrossPoint</a> upstream is the right answer.</li>
           <li>After this, no more cables: <strong>Settings &rarr; Check for updates</strong> does the rest over Wi-Fi.</li>
           <li>Flashing stock CrossPoint over the top returns the device exactly to where it was.</li>
         </ul>
@@ -700,11 +721,11 @@
       <details class="by-hand">
         <summary>Or install it by hand</summary>
         <ol class="steps">
-          <li><strong>Download your device's full image</strong> from the <a href="https://github.com/ma-r-s/crossplay/releases">releases page</a>: <code>crossplay-&lt;version&gt;-x4pro-full.bin</code>, <code>crossplay-&lt;version&gt;-sticky-full.bin</code> or <code>crossplay-&lt;version&gt;-papermono-full.bin</code>. Each is the whole firmware, bootloader and partition table included, so you do not need to have installed CrossPoint first. The firmware refuses an image built for the other board, so the worst a mixed-up download costs is a retry.</li>
+          <li><strong>Download your device's full image</strong> from the <a href="https://github.com/ma-r-s/crossplay/releases">releases page</a>: <code>crossplay-&lt;version&gt;-x4pro-full.bin</code>, <code>crossplay-&lt;version&gt;-sticky-full.bin</code>, <code>crossplay-&lt;version&gt;-papermono-full.bin</code> or <code>crossplay-&lt;version&gt;-eego_a4-full.bin</code>. Each is the whole firmware, bootloader and partition table included, so you do not need to have installed CrossPoint first. The firmware refuses an image built for the other board, so the worst a mixed-up download costs is a retry.</li>
           <li><strong>Flash it over USB.</strong> You need <a href="https://github.com/espressif/esptool">esptool</a>, which is one <code>pip install esptool</code> on Windows, macOS or Linux alike. With the device plugged in (shown for the X4 Pro; use your device’s filename):
             <br><code>esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 crossplay-&lt;version&gt;-x4pro-full.bin</code>
           </li>
-          <li><strong>Updating an install you already have</strong> uses the app-only file instead -- <code>firmware.bin</code> for the X4 Pro, <code>firmware-sticky.bin</code> for the Sticky, <code>firmware-papermono.bin</code> for PaperMono / Lite -- over Wi-Fi or from the SD card. The <code>-full.bin</code> is for USB only: handing it to the updater writes a bootloader into a slot meant for the application.</li>
+          <li><strong>Updating an install you already have</strong> uses the app-only file instead -- <code>firmware.bin</code> for the X4 Pro, <code>firmware-sticky.bin</code> for the Sticky, <code>firmware-papermono.bin</code> for PaperMono / Lite, <code>firmware-eego_a4.bin</code> for the EEGO A4 -- over Wi-Fi or from the SD card. The <code>-full.bin</code> is for USB only: handing it to the updater writes a bootloader into a slot meant for the application.</li>
           <li><strong>BOOX Picco</strong> (experimental, untested by us): it keeps its maker's partitions and a recovery partition, so it has no <code>-full.bin</code> and the button above refuses it. It takes <code>firmware-picco.bin</code> in its one app slot, at <code>0xE0000</code> and nowhere else, with <a href="https://crosspointreader.com/">CrossPoint's web flasher</a> (BOOX Picco, Custom .bin) or esptool, and every update goes the same way. <a href="https://github.com/ma-r-s/crossplay/blob/xteink/docs/install.md#boox-picco">The steps, and a backup to take first.</a></li>
         </ol>
       </details>
