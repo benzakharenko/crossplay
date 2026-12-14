@@ -53,6 +53,7 @@
 #include "wordle/WordleActivity.h"
 #include "xkcd/XkcdActivity.h"
 #include "yahtzee/YahtzeeActivity.h"
+#include "tasks/TasksActivity.h"  // tasks-fork seam
 
 namespace {
 
@@ -108,6 +109,7 @@ constexpr shelf::Item kApps[] = {
     // Appended so no row above it moves.
     {"POMODORO", &icon_pomodoro_32, &PomodoroActivity::create},
     {"SIGN", &icon_sign_32, &SignActivity::create},
+    {"TASKS", &icon_check_32, &TasksActivity::create},  // tasks-fork seam
 };
 
 // The two rows Home grows, in reading order. Titles are Title Case because
